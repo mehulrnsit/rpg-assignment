@@ -6,6 +6,60 @@ type HelloWorldModel {
   value: String!
 }
 
+type Blog {
+  id: ID!
+  title: String!
+  content: String!
+  authorId: String!
+  author: User!
+  createdAt: DateTime!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type User {
+  id: ID!
+  email: String!
+  username: String!
+  createdAt: DateTime!
+  blogs: [Blog!]
+  password: String!
+}
+
+type AuthResponse {
+  accessToken: String!
+  user: User!
+}
+
 type Query {
   sayHello: HelloWorldModel!
+  blogs: [Blog!]!
+  blog(id: ID!): Blog
+  myBlogs: [Blog!]!
+}
+
+type Mutation {
+  register(input: RegisterDto!): AuthResponse!
+  login(input: LoginDto!): AuthResponse!
+  createBlog(input: CreateBlogDto!): Blog!
+  deleteAllBlogs: Boolean!
+}
+
+input RegisterDto {
+  email: String!
+  username: String!
+  password: String!
+}
+
+input LoginDto {
+  username: String!
+  password: String!
+}
+
+input CreateBlogDto {
+  title: String!
+  content: String!
 }
